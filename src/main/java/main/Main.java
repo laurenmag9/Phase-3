@@ -18,7 +18,7 @@ public class Main {
 		Model model = new Model(url, user, password);
 		
 		try {
-			List<BookInfo> list = model.listBooksInSeries(1);
+			List<BookInfo> list = model.listBooksInSeries(101);
 			view.displayBookInfoList(list);
 			view.displayStatusMessage("list books in series", true);
 		} catch (SQLException e) {
