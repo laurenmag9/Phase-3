@@ -40,8 +40,28 @@ public class Model {
 		return books;
 	}
 	
-	public boolean markBookCompletedInReadingList(int isbn, String readerName) {
-		return false;
+	public boolean markBookCompletedInReadingList(String isbn, String readerName, String listName) throws SQLException {
+		try (Connection connection = getConnection(); ) {
+			String removeFromPlanning = "DELETE FROM READING_LIST_PLANNING WHERE Planned_Book_ISBN = ? AND Containing_List_Reader_Name = ? AND Containing_List_Name = ?";
+			try (PreparedStatement removeStatement = connection.prepareStatement(removeFromPlanning)) {
+				removeStatement.setString(1,  isbn);
+				removeStatement.setString(2, readerName);
+				removeStatement.setString(3, listName);
+			
+				if (removeStatement.executeUpdate() != 1) {
+					return false;
+				}
+			}
+			
+			String addToCompleted = "INSERT INTO READING_LIST_PLANNING (Planned_Book_ISBN, Containing_List_Name, Containing_List_Reader_Name) VALUES (?, ?, ?);";
+			try (PreparedStatement addStatement = connection.prepareStatement(addToCompleted)) {
+				addStatement.setString(1, isbn);
+				addStatement.setString(2, readerName);
+				addStatement.setString(3, listName);
+				
+				return addStatement.executeUpdate() == 1;
+			}
+		}
 	}
 	
 	
