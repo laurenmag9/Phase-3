@@ -64,5 +64,29 @@ public class Model {
 		}
 	}
 	
+	public BookInfo findPreviousBook(String isbn) throws SQLException {
+		String sql = "SELECT previous.Title, previous.ISBN " +
+					"FROM BOOK as current " +
+					"JOIN BOOK as previous " + 
+					"ON current.Previous_Book_ISBN = previous.ISBN " +
+					"WHERE current.ISBN = ?;";
+		
+		try (Connection connection = getConnection(); 
+				PreparedStatement statement = connection.prepareStatement(sql)) {
+					
+					statement.setString(1, isbn);
+					
+					try (ResultSet results = statement.executeQuery()) {
+						if (results.next()) {
+							return new BookInfo(
+									results.getString("Title"),
+									results.getString("ISBN")	
+							);
+						}
+					}
+				}
+		
+		return null;
+	}
 	
 }
