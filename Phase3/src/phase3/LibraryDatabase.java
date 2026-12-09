@@ -1,3 +1,4 @@
+
 package phase3;
 
 import java.sql.Connection;
@@ -6,21 +7,20 @@ import java.sql.SQLException;
 
 public class LibraryDatabase {
 
-	public static void main (String[] args) throws ClassNotFoundException, SQLException {
-		Class.forName("com.mysql.cj.jdbc.Driver");
-		
-		Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/mangalibrary", "root", "thisismypassword25!");
-		
-		System.out.println("connection created");
-	}
-	
-	/*
-	Function 1: List_Books_In_Arc
-	// lists all books in a particular arc. It should access the books table and arcs table
-	Input: Arc_Name, Series_ID
-	1. Get all books from the books table with the same arc name and series id
-	2. display
-	*/
-	
-	
+    private static final String URL =
+            "jdbc:mysql://localhost:3306/mangalibrary";
+
+    private static final String USER = "root";
+    private static final String PASSWORD = "password";
+
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(URL, USER, PASSWORD);
+    }
+
+    public static void main(String[] args) throws SQLException {
+
+        try (Connection con = getConnection()) {
+            System.out.println("Connection created");
+        }
+    }
 }
