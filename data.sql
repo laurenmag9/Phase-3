@@ -42,9 +42,6 @@ VALUES
 ('9780000000002', 'Currently Reading', 'Lauren'),
 ('9780000000003', 'Reading', 'Evan');
 
-ALTER TABLE BOOK_PART_OF_READING_LIST
-MODIFY Completed_Book_ISBN VARCHAR(13);
-
 INSERT INTO BOOK_PART_OF_READING_LIST(ISBN, Completed_Book_ISBN, Containing_List_Name, Containing_List_Reader_Name)
 VALUES
 ('9780000000003', '9780000000003', 'Currently Reading', 'Lauren'),
