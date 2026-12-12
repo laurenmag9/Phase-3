@@ -41,7 +41,7 @@ public class Model {
 	}
 	
 	public boolean markBookCompletedInReadingList(String isbn, String readerName, String listName) throws SQLException {
-		try (Connection connection = getConnection(); ) {
+		try (Connection connection = getConnection()) {
 			String removeFromPlanning = "DELETE FROM READING_LIST_PLANNING WHERE Planned_Book_ISBN = ? AND Containing_List_Reader_Name = ? AND Containing_List_Name = ?";
 			try (PreparedStatement removeStatement = connection.prepareStatement(removeFromPlanning)) {
 				removeStatement.setString(1,  isbn);

@@ -3,6 +3,7 @@ package main;
 import java.sql.*;
 import java.util.List;
 
+import controller.Controller;
 import model.BookInfo;
 import model.Model;
 import view.View;
@@ -14,15 +15,9 @@ public class Main {
 		String password = "3380";
 		
 		View view = new View();
-		
 		Model model = new Model(url, user, password);
+		Controller controller = new Controller(model, view);
 		
-		try {
-			List<BookInfo> list = model.listBooksInSeries(101);
-			view.displayBookInfoList(list);
-			view.displayStatusMessage("list books in series", true);
-		} catch (SQLException e) {
-			view.displayStatusMessage("list books in series", false);
-		}
+		while(controller.promptUser());
 	}
 }
